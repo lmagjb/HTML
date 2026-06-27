@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – Vendor Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.urgent-alert {
+  background: var(--red-light); border: 1px solid var(--red); border-radius: var(--radius-md);
+  padding: 14px 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+}
+.harvest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 12px; }
+.harvest-item {
+  background: var(--white); border-radius: var(--radius-md);
+  border: 1px solid var(--border-light); padding: 14px; cursor: pointer; transition: all 0.2s;
+}
+.harvest-item:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.harvest-item .hi-emoji { font-size: 1.8rem; margin-bottom: 8px; }
+.harvest-item .hi-name { font-weight: 700; font-size: 0.87rem; margin-bottom: 4px; }
+.harvest-item .hi-price { font-family: var(--font-display); font-weight: 800; color: var(--green-dark); font-size: 1rem; }
+.harvest-item .hi-farm { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+.harvest-item .hi-dist { font-size: 0.72rem; color: var(--blue); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+  <div id="sidebarMount"></div>
+  <div class="page-content">
+    <div class="top-header">
+      <div class="header-left">
+        <div>
+          <div class="header-title">Vendor Dashboard</div>
+          <div class="header-sub">Maria Andrada · San Jose Market, Quezon</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="icon-btn">🔍</div>
+        <div class="icon-btn">🔔<span class="badge">4</span></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <!-- Urgent Alert -->
+      <div class="urgent-alert">
+        <span style="font-size:1.3rem">⚠️</span>
+        <div style="flex:1">
+          <strong>Urgent: Onion supply low</strong> — only 12 kg left in your inventory. 3 suppliers available nearby.
+        </div>
+        <a href="price-explorer.html" class="btn btn-danger btn-sm">Find Now</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Active Orders</div>
+          <div class="stat-value">7</div>
+          <div class="stat-change up">2 arriving today</div>
+          <div class="stat-icon">📦</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending Offers</div>
+          <div class="stat-value">3</div>
+          <div class="stat-icon">💼</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Monthly Spend</div>
+          <div class="stat-value">₱89k</div>
+          <div class="stat-change down">↑ 12% vs last month</div>
+          <div class="stat-icon">💰</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Saved Suppliers</div>
+          <div class="stat-value">14</div>
+          <div class="stat-icon">⭐</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px">
+        <!-- Available Harvests -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🌾 Fresh Harvests Nearby</div>
+            <a href="price-explorer.html" class="section-link">See all</a>
+          </div>
+          <div class="card-body" style="padding:14px">
+            <div class="harvest-grid" style="grid-template-columns: 1fr 1fr">
+              <div class="harvest-item">
+                <div class="hi-emoji">🍅</div>
+                <div class="hi-name">Tomato</div>
+                <div class="hi-price">₱167/kg</div>
+                <div class="hi-farm">Juan Dela Cruz Farm</div>
+                <div class="hi-dist">📍 8 km away</div>
+              </div>
+              <div class="harvest-item">
+                <div class="hi-emoji">🥦</div>
+                <div class="hi-name">Broccoli</div>
+                <div class="hi-price">₱140/kg</div>
+                <div class="hi-farm">Santos Organic Farm</div>
+                <div class="hi-dist">📍 12 km away</div>
+              </div>
+              <div class="harvest-item">
+                <div class="hi-emoji">🥬</div>
+                <div class="hi-name">Kangkong</div>
+                <div class="hi-price">₱35/kg</div>
+                <div class="hi-farm">Cruz Farm</div>
+                <div class="hi-dist">📍 3 km away</div>
+              </div>
+              <div class="harvest-item">
+                <div class="hi-emoji">🌽</div>
+                <div class="hi-name">Sweet Corn</div>
+                <div class="hi-price">₱38/pc</div>
+                <div class="hi-farm">Reyes Farm</div>
+                <div class="hi-dist">📍 15 km away</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Alerts -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔔 Price Alerts</div>
+            <button class="btn btn-ghost btn-sm">+ Add Alert</button>
+          </div>
+          <div class="card-body" style="padding:0 20px 16px">
+            <div class="notif-item">
+              <div class="notif-dot red">📉</div>
+              <div class="notif-text">
+                <div class="notif-title">Broccoli dropped to ₱140/kg</div>
+                <div class="notif-sub">Down ₱15 — good time to buy</div>
+              </div>
+              <span class="tag tag-red">Buy</span>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot orange">📈</div>
+              <div class="notif-text">
+                <div class="notif-title">Onion spike — ₱130/kg</div>
+                <div class="notif-sub">18% above normal — hold off</div>
+              </div>
+              <span class="tag tag-orange">Hold</span>
+            </div>
+            <div class="notif-item">
+              <div class="notif-dot green">✅</div>
+              <div class="notif-text">
+                <div class="notif-title">Tomato stable at ₱168–175</div>
+                <div class="notif-sub">Good range for weekend stock</div>
+              </div>
+              <span class="tag tag-green">Good</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Orders -->
+      <div class="card mt-16">
+        <div class="card-header">
+          <div class="card-title">📦 Recent Orders</div>
+          <a href="sales-history.html" class="section-link">View all</a>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Farmer</th><th>Crop</th><th>Qty</th><th>Total</th><th>Pickup</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Juan Dela Cruz</strong></td>
+                <td>🍅 Tomato</td>
+                <td>50 kg</td>
+                <td>₱8,250</td>
+                <td>Jun 29</td>
+                <td><span class="tag tag-blue">🚚 Confirmed</span></td>
+                <td><a href="chat.html" class="btn btn-ghost btn-sm">Chat</a></td>
+              </tr>
+              <tr>
+                <td><strong>Ana Santos</strong></td>
+                <td>🥦 Broccoli</td>
+                <td>20 kg</td>
+                <td>₱2,800</td>
+                <td>Jun 27</td>
+                <td><span class="tag tag-orange">⏳ Pending</span></td>
+                <td><a href="chat.html" class="btn btn-ghost btn-sm">Chat</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>document.getElementById('sidebarMount').innerHTML = vendorNav('dashboard');</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – Buyer Requests</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.request-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s;
+}
+.request-card:hover { box-shadow: var(--shadow-md); }
+.request-card.new { border-left: 4px solid var(--green-accent); }
+.request-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.vendor-info { display: flex; align-items: center; gap: 10px; }
+.vendor-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; color: var(--green-dark); }
+.vendor-name { font-weight: 700; font-size: 0.9rem; }
+.vendor-meta { font-size: 0.75rem; color: var(--text-muted); }
+.request-details { background: var(--green-pale); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 12px; }
+.req-detail-row { display: flex; justify-content: space-between; font-size: 0.83rem; padding: 4px 0; }
+.req-detail-row .label { color: var(--text-muted); }
+.req-detail-row .value { font-weight: 600; }
+.request-actions { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+  <div id="sidebarMount"></div>
+  <div class="page-content">
+    <div class="top-header">
+      <div class="header-left">
+        <div class="header-title">📩 Buyer Requests</div>
+      </div>
+      <div class="header-right">
+        <div class="search-bar"><span class="search-icon">🔍</span><input type="search" placeholder="Search vendors..."></div>
+        <div class="icon-btn">🔔<span class="badge">5</span></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-bottom:20px">
+        <div class="stat-card">
+          <div class="stat-label">New Offers</div>
+          <div class="stat-value" style="font-size:1.5rem">5</div>
+          <div class="stat-change up">Review needed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">In Negotiation</div>
+          <div class="stat-value" style="font-size:1.5rem">2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accepted Today</div>
+          <div class="stat-value" style="font-size:1.5rem">1</div>
+          <div class="stat-change up">₱8,750 value</div>
+        </div>
+      </div>
+
+      <div class="filter-tabs">
+        <div class="filter-tab active">All (8)</div>
+        <div class="filter-tab">🟢 New (5)</div>
+        <div class="filter-tab">🟡 Negotiating (2)</div>
+        <div class="filter-tab">✅ Accepted (1)</div>
+      </div>
+
+      <!-- New Offers -->
+      <div class="request-card new">
+        <div class="request-header">
+          <div class="vendor-info">
+            <div class="vendor-avatar">MA</div>
+            <div>
+              <div class="vendor-name">Maria Andrada</div>
+              <div class="vendor-meta">⭐ 4.9 · San Jose Market, Quezon · <span style="color:var(--green-accent); font-weight:600">Verified</span></div>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <span class="tag tag-green">🟢 New Offer</span>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px">10 mins ago</div>
+          </div>
+        </div>
+        <div class="request-details">
+          <div class="req-detail-row"><span class="label">Crop</span><span class="value">🍅 Tomato (Hybrid)</span></div>
+          <div class="req-detail-row"><span class="label">Quantity</span><span class="value">50 kg</span></div>
+          <div class="req-detail-row"><span class="label">Offered Price</span><span class="value" style="color:var(--green-dark)">₱165/kg</span></div>
+          <div class="req-detail-row"><span class="label">Your Listed Price</span><span class="value">₱167/kg</span></div>
+          <div class="req-detail-row"><span class="label">Total Value</span><span class="value">₱8,250</span></div>
+          <div class="req-detail-row"><span class="label">Pickup Date</span><span class="value">Jun 29, 2025</span></div>
+        </div>
+        <div style="background:var(--blue-light); border-radius:var(--radius-sm); padding:10px 12px; font-size:0.8rem; color:#1D4ED8; margin-bottom:12px">
+          💬 "Gusto ko ng sariwa at organic. Pwede bang ilower ng konti? Regular order kami."
+        </div>
+        <div class="request-actions">
+          <button class="btn btn-accent" style="flex:1">✅ Accept ₱165/kg</button>
+          <button class="btn btn-outline" style="flex:1">💬 Counter Offer</button>
+          <a href="chat.html" class="btn btn-ghost">Chat</a>
+          <button class="btn btn-ghost" style="color:var(--red)">Decline</button>
+        </div>
+      </div>
+
+      <div class="request-card new">
+        <div class="request-header">
+          <div class="vendor-info">
+            <div class="vendor-avatar">CR</div>
+            <div>
+              <div class="vendor-name">Carlo Reyes</div>
+              <div class="vendor-meta">⭐ 4.7 · Lucena Public Market · Verified</div>
+            </div>
+          </div>
+          <div>
+            <span class="tag tag-green">🟢 New</span>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px">45 mins ago</div>
+          </div>
+        </div>
+        <div class="request-details">
+          <div class="req-detail-row"><span class="label">Crop</span><span class="value">🥦 Broccoli</span></div>
+          <div class="req-detail-row"><span class="label">Quantity</span><span class="value">30 kg</span></div>
+          <div class="req-detail-row"><span class="label">Offered Price</span><span class="value" style="color:var(--green-dark)">₱140/kg</span></div>
+          <div class="req-detail-row"><span class="label">Total Value</span><span class="value">₱4,200</span></div>
+        </div>
+        <div class="request-actions">
+          <button class="btn btn-accent" style="flex:1">✅ Accept</button>
+          <button class="btn btn-outline">Counter</button>
+          <a href="chat.html" class="btn btn-ghost">Chat</a>
+        </div>
+      </div>
+
+      <div class="request-card" style="opacity:0.75">
+        <div class="request-header">
+          <div class="vendor-info">
+            <div class="vendor-avatar">JM</div>
+            <div><div class="vendor-name">Joy Mercado</div><div class="vendor-meta">⭐ 4.5 · Tayabas Market</div></div>
+          </div>
+          <span class="tag tag-yellow">🟡 Negotiating</span>
+        </div>
+        <div class="request-details">
+          <div class="req-detail-row"><span class="label">Crop</span><span class="value">🍅 Tomato</span></div>
+          <div class="req-detail-row"><span class="label">Qty</span><span class="value">100 kg</span></div>
+          <div class="req-detail-row"><span class="label">Counter Offered</span><span class="value">₱170/kg</span></div>
+        </div>
+        <div class="request-actions">
+          <a href="chat.html" class="btn btn-primary btn-sm">Continue Negotiation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>document.getElementById('sidebarMount').innerHTML = farmerNav('requests');</script>
+</body>
+</html>

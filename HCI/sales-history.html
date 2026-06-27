@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – Sales History</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.income-card {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+  border-radius: var(--radius-md); color: var(--white); padding: 24px; margin-bottom: 20px;
+}
+.income-card h3 { font-size: 0.85rem; opacity: 0.8; margin-bottom: 6px; }
+.income-card .total { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; }
+.income-meta { display: flex; gap: 24px; margin-top: 14px; }
+.income-meta-item { text-align: center; }
+.income-meta-item .val { font-weight: 700; font-size: 1.1rem; }
+.income-meta-item .lbl { font-size: 0.72rem; opacity: 0.7; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+  <div id="sidebarMount"></div>
+  <div class="page-content">
+    <div class="top-header">
+      <div class="header-left"><div class="header-title">🧾 Sales History</div></div>
+      <div class="header-right">
+        <select class="form-control" style="width:auto; padding:6px 12px; font-size:0.82rem">
+          <option>This Month</option>
+          <option>Last Month</option>
+          <option>Last 3 Months</option>
+        </select>
+        <button class="btn btn-outline btn-sm">📥 Export</button>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <!-- Income Summary -->
+      <div class="income-card">
+        <h3>Total Income — June 2025</h3>
+        <div class="total">₱42,650</div>
+        <div style="font-size:0.82rem; opacity:0.8; margin-top:4px">↑ 18% compared to May 2025</div>
+        <div class="income-meta">
+          <div class="income-meta-item"><div class="val">24</div><div class="lbl">Transactions</div></div>
+          <div class="income-meta-item"><div class="val">580 kg</div><div class="lbl">Crops Sold</div></div>
+          <div class="income-meta-item"><div class="val">₱1,777</div><div class="lbl">Avg per Sale</div></div>
+          <div class="income-meta-item"><div class="val">4.8 ⭐</div><div class="lbl">Avg Rating</div></div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:20px">
+        <!-- Income Chart -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">Monthly Income</div></div>
+          <div class="card-body">
+            <div class="chart-placeholder" style="height:120px">
+              <div class="chart-bar" style="height:30%"></div>
+              <div class="chart-bar" style="height:55%"></div>
+              <div class="chart-bar" style="height:42%"></div>
+              <div class="chart-bar" style="height:70%"></div>
+              <div class="chart-bar" style="height:58%"></div>
+              <div class="chart-bar highlight" style="height:90%"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.72rem; color:var(--text-muted)">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crop Breakdown -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">By Crop</div></div>
+          <div class="card-body" style="padding:16px 20px">
+            <div style="display:flex; flex-direction:column; gap:10px">
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.83rem; margin-bottom:4px">
+                  <span>🍅 Tomato</span><span style="font-weight:700">₱24,500 (57%)</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:57%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.83rem; margin-bottom:4px">
+                  <span>🥦 Broccoli</span><span style="font-weight:700">₱11,900 (28%)</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:28%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.83rem; margin-bottom:4px">
+                  <span>🌽 Corn</span><span style="font-weight:700">₱6,250 (15%)</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:15%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">All Transactions</div>
+          <div class="search-bar" style="max-width:220px">
+            <span class="search-icon">🔍</span>
+            <input type="search" placeholder="Search...">
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Buyer</th>
+                <th>Crop</th>
+                <th>Qty</th>
+                <th>Price/kg</th>
+                <th>Total</th>
+                <th>Rating</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Jun 25</td>
+                <td><strong>Maria Andrada</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">San Jose Market</span></td>
+                <td>🍅 Tomato</td>
+                <td>50 kg</td>
+                <td>₱165</td>
+                <td><strong style="color:var(--green-dark)">₱8,250</strong></td>
+                <td><span class="stars">★★★★★</span></td>
+                <td><span class="tag tag-green">✅ Completed</span></td>
+              </tr>
+              <tr>
+                <td>Jun 22</td>
+                <td><strong>Carlo Reyes</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">Lucena Market</span></td>
+                <td>🥦 Broccoli</td>
+                <td>30 kg</td>
+                <td>₱140</td>
+                <td><strong style="color:var(--green-dark)">₱4,200</strong></td>
+                <td><span class="stars">★★★★☆</span></td>
+                <td><span class="tag tag-green">✅ Completed</span></td>
+              </tr>
+              <tr>
+                <td>Jun 20</td>
+                <td><strong>Joy Mercado</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">Tayabas Market</span></td>
+                <td>🥬 Lettuce</td>
+                <td>30 kg</td>
+                <td>₱60</td>
+                <td><strong style="color:var(--green-dark)">₱1,800</strong></td>
+                <td><span class="stars">★★★★★</span></td>
+                <td><span class="tag tag-green">✅ Completed</span></td>
+              </tr>
+              <tr>
+                <td>Jun 18</td>
+                <td><strong>Ben Sulit</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">Gumaca Market</span></td>
+                <td>🌽 Corn</td>
+                <td>200 pcs</td>
+                <td>₱38</td>
+                <td><strong style="color:var(--green-dark)">₱7,600</strong></td>
+                <td><span class="stars">★★★★☆</span></td>
+                <td><span class="tag tag-green">✅ Completed</span></td>
+              </tr>
+              <tr>
+                <td>Jun 26</td>
+                <td><strong>Donna Cruz</strong></td>
+                <td>🍅 Tomato</td>
+                <td>40 kg</td>
+                <td>₱168</td>
+                <td><strong>₱6,720</strong></td>
+                <td>—</td>
+                <td><span class="tag tag-blue">🚚 In Transit</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>document.getElementById('sidebarMount').innerHTML = farmerNav('sales');</script>
+</body>
+</html>

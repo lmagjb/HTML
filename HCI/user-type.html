@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – I Am A...</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { background: var(--green-pale); display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.onboard-wrap {
+  max-width: 440px; width: 100%; padding: 32px 24px;
+}
+.onboard-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+  margin-bottom: 32px;
+}
+.onboard-back:hover { color: var(--green-dark); }
+
+.onboard-header { text-align: center; margin-bottom: 36px; }
+.onboard-header .step { font-size: 0.75rem; font-weight: 600; color: var(--green-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+
+.type-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+
+.type-card {
+  background: var(--white);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: block;
+}
+
+.type-card:hover { border-color: var(--green-accent); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.type-card.selected { border-color: var(--green-dark); background: var(--green-light); }
+
+.type-emoji { font-size: 2.8rem; display: block; margin-bottom: 12px; }
+.type-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--green-dark); margin-bottom: 6px; }
+.type-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.4; }
+
+.type-perks {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-light);
+}
+
+.perk-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0;
+  font-size: 0.83rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.perk-item:last-child { border-bottom: none; }
+.perk-check { color: var(--green-accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="onboard-wrap">
+  <a href="splash.html" class="onboard-back">← Back</a>
+
+  <div class="onboard-header">
+    <div class="step">Step 1 of 3</div>
+    <div class="page-title">Who are you?</div>
+    <p class="page-subtitle" style="margin-bottom:0">Choose your role to personalize your AGRITrend experience.</p>
+  </div>
+
+  <div class="type-cards">
+    <a href="registration.html" class="type-card">
+      <span class="type-emoji">🧑‍🌾</span>
+      <div class="type-name">Farmer</div>
+      <p class="type-desc">I grow crops and want to sell my harvest at fair prices.</p>
+    </a>
+    <a href="registration.html" class="type-card">
+      <span class="type-emoji">🏪</span>
+      <div class="type-name">Market Vendor</div>
+      <p class="type-desc">I buy produce and need reliable farm-direct suppliers.</p>
+    </a>
+  </div>
+
+  <div class="type-perks">
+    <div class="perk-item"><span class="perk-check">✓</span> Free to register — no subscription fee</div>
+    <div class="perk-item"><span class="perk-check">✓</span> Works on 2G/3G networks</div>
+    <div class="perk-item"><span class="perk-check">✓</span> Supports Filipino & English</div>
+    <div class="perk-item"><span class="perk-check">✓</span> Verified buyers & sellers only</div>
+  </div>
+
+  <p style="text-align:center; font-size:0.78rem; color:var(--text-muted)">
+    Already have an account? <a href="registration.html" style="color:var(--green-dark); font-weight:600">Sign in</a>
+  </p>
+</div>
+</body>
+</html>

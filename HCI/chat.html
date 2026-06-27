@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – Messages</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.chat-layout { display: grid; grid-template-columns: 280px 1fr; height: calc(100vh - 60px); }
+.chat-list { border-right: 1px solid var(--border-light); overflow-y: auto; background: var(--white); }
+.chat-list-header { padding: 16px; border-bottom: 1px solid var(--border-light); }
+.convo-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; cursor: pointer;
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.15s;
+}
+.convo-item:hover { background: var(--green-pale); }
+.convo-item.active { background: var(--green-light); border-left: 3px solid var(--green-dark); }
+.convo-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--green-accent); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; position: relative; }
+.convo-online { position: absolute; bottom: 1px; right: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--green-accent); border: 2px solid white; }
+.convo-info { flex: 1; overflow: hidden; }
+.convo-name { font-weight: 700; font-size: 0.87rem; }
+.convo-last { font-size: 0.77rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo-time { font-size: 0.7rem; color: var(--text-light); margin-bottom: 4px; }
+.convo-badge { background: var(--green-dark); color: white; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 99px; }
+
+.chat-window { display: flex; flex-direction: column; background: #F6FBF7; }
+.chat-header { background: var(--white); border-bottom: 1px solid var(--border-light); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+.chat-header .vendor-details { display: flex; align-items: center; gap: 12px; }
+.chat-header .vendor-name { font-weight: 700; }
+.chat-header .vendor-status { font-size: 0.77rem; color: var(--green-accent); }
+.chat-header .actions { display: flex; gap: 8px; }
+
+.chat-body { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; }
+.date-label { text-align: center; font-size: 0.72rem; color: var(--text-muted); margin: 12px 0; font-weight: 600; }
+.msg-row { display: flex; flex-direction: column; margin-bottom: 4px; }
+
+.offer-card {
+  background: var(--white); border: 1.5px solid var(--green-accent);
+  border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px;
+  max-width: 75%; align-self: flex-start;
+}
+.offer-card h4 { font-size: 0.8rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+.offer-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 3px 0; }
+.offer-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+.chat-input-bar {
+  background: var(--white); border-top: 1px solid var(--border-light);
+  padding: 14px 20px; display: flex; gap: 10px; align-items: flex-end;
+}
+.chat-input-bar textarea { flex: 1; border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; resize: none; min-height: 42px; max-height: 120px; outline: none; font-family: var(--font-body); }
+.chat-input-bar textarea:focus { border-color: var(--green-accent); }
+.chat-send-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--green-dark); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+  <div id="sidebarMount"></div>
+  <div class="page-content">
+    <div class="top-header">
+      <div class="header-left">
+        <div class="header-title">💬 Messages</div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-outline btn-sm">+ New Chat</button>
+        <div class="icon-btn">🔔</div>
+      </div>
+    </div>
+
+    <div class="chat-layout">
+      <!-- Conversation List -->
+      <div class="chat-list">
+        <div class="chat-list-header">
+          <div class="search-bar" style="max-width:100%">
+            <span class="search-icon">🔍</span>
+            <input type="search" placeholder="Search conversations...">
+          </div>
+        </div>
+
+        <div class="convo-item active">
+          <div class="convo-avatar">MA<div class="convo-online"></div></div>
+          <div class="convo-info">
+            <div style="display:flex; justify-content:space-between">
+              <span class="convo-name">Maria Andrada</span>
+              <span class="convo-time">10m</span>
+            </div>
+            <div class="convo-last">Pwede bang ilower ng konti? Regular...</div>
+          </div>
+          <span class="convo-badge">2</span>
+        </div>
+        <div class="convo-item">
+          <div class="convo-avatar" style="background:var(--blue)">CR</div>
+          <div class="convo-info">
+            <div style="display:flex; justify-content:space-between">
+              <span class="convo-name">Carlo Reyes</span>
+              <span class="convo-time">1hr</span>
+            </div>
+            <div class="convo-last">Okay sige, accepted. Pick up bukas?</div>
+          </div>
+        </div>
+        <div class="convo-item">
+          <div class="convo-avatar" style="background:var(--orange)">JM</div>
+          <div class="convo-info">
+            <div style="display:flex; justify-content:space-between">
+              <span class="convo-name">Joy Mercado</span>
+              <span class="convo-time">2hr</span>
+            </div>
+            <div class="convo-last">₱170/kg lang po ba talaga?</div>
+          </div>
+          <span class="convo-badge">1</span>
+        </div>
+      </div>
+
+      <!-- Chat Window -->
+      <div class="chat-window">
+        <div class="chat-header">
+          <div class="vendor-details">
+            <div class="convo-avatar" style="width:38px;height:38px">MA</div>
+            <div>
+              <div class="vendor-name">Maria Andrada — San Jose Market</div>
+              <div class="vendor-status">🟢 Online · ⭐ 4.9 · 38 orders with you</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm">📋 View Offer</button>
+            <button class="btn btn-ghost btn-sm">📞</button>
+          </div>
+        </div>
+
+        <div class="chat-body">
+          <div class="date-label">Today, June 25</div>
+
+          <div class="chat-bubble received">
+            Good morning! May Tomato ka pa ba na available? Kailangan ko ng about 50 kg para sa weekend market.
+            <div class="chat-time">9:12 AM</div>
+          </div>
+
+          <div class="chat-bubble sent">
+            Meron pa! 120 kg ang available ko. Gusto mo ba ng hybrid F1? Mas matamis kumpara sa regular.
+            <div class="chat-time">9:18 AM</div>
+          </div>
+
+          <div class="chat-bubble received">
+            Magkano? Yung sa listing mo ₱167/kg pero ang market ngayon ₱175 na diba?
+            <div class="chat-time">9:20 AM</div>
+          </div>
+
+          <!-- Offer Card -->
+          <div class="offer-card">
+            <h4>📋 Formal Offer from Maria Andrada</h4>
+            <div class="offer-row"><span style="color:var(--text-muted)">Crop</span><span style="font-weight:700">🍅 Tomato (Hybrid F1)</span></div>
+            <div class="offer-row"><span style="color:var(--text-muted)">Quantity</span><span style="font-weight:700">50 kg</span></div>
+            <div class="offer-row"><span style="color:var(--text-muted)">Offered Price</span><span style="font-weight:700; color:var(--green-dark)">₱165/kg</span></div>
+            <div class="offer-row"><span style="color:var(--text-muted)">Total</span><span style="font-weight:700">₱8,250</span></div>
+            <div class="offer-row"><span style="color:var(--text-muted)">Pickup</span><span style="font-weight:700">Jun 29</span></div>
+            <div class="offer-actions">
+              <button class="btn btn-accent btn-sm" style="flex:1">✅ Accept</button>
+              <button class="btn btn-outline btn-sm" style="flex:1">Counter ₱168</button>
+            </div>
+          </div>
+
+          <div class="chat-bubble received">
+            Pwede bang ilower ng konti? Regular order kami every week, matutulungan ka namin ng consistent na buyer 😊
+            <div class="chat-time">10:05 AM</div>
+          </div>
+
+          <div class="chat-bubble sent">
+            ₱168 na lang yung pinakamababa ko. Para naman sa palengke 🙏
+            <div class="chat-time">10:08 AM</div>
+          </div>
+        </div>
+
+        <div class="chat-input-bar">
+          <button class="btn btn-ghost btn-sm" style="padding:8px">📷</button>
+          <button class="btn btn-ghost btn-sm" style="padding:8px">💼</button>
+          <textarea placeholder="Type a message..."></textarea>
+          <button class="chat-send-btn">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>document.getElementById('sidebarMount').innerHTML = farmerNav('chat');</script>
+</body>
+</html>

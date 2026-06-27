@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – My Harvest Listings</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.listing-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  transition: box-shadow 0.2s;
+}
+.listing-card:hover { box-shadow: var(--shadow-md); }
+.listing-emoji { width: 52px; height: 52px; border-radius: var(--radius-md); background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+.listing-info h4 { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.listing-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.listing-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.listing-price { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--green-dark); text-align: right; }
+.listing-ai-hint { background: var(--orange-light); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.77rem; color: #92400E; display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+  <div id="sidebarMount"></div>
+  <div class="page-content">
+    <div class="top-header">
+      <div class="header-left">
+        <div class="header-title">🌿 My Harvest Listings</div>
+      </div>
+      <div class="header-right">
+        <a href="create-listing.html" class="btn btn-primary btn-sm">+ New Listing</a>
+        <div class="icon-btn">🔔<span class="badge">2</span></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <!-- Summary Tabs -->
+      <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:12px; margin-bottom:20px">
+        <div class="stat-card">
+          <div class="stat-label">Active</div>
+          <div class="stat-value" style="font-size:1.6rem">8</div>
+          <div class="stat-icon">🟢</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending</div>
+          <div class="stat-value" style="font-size:1.6rem">3</div>
+          <div class="stat-icon">🟡</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sold</div>
+          <div class="stat-value" style="font-size:1.6rem">24</div>
+          <div class="stat-icon">✅</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Expired</div>
+          <div class="stat-value" style="font-size:1.6rem">2</div>
+          <div class="stat-icon">⏰</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px">
+        <div class="filter-tabs" style="margin:0">
+          <div class="filter-tab active">All</div>
+          <div class="filter-tab">🟢 Active</div>
+          <div class="filter-tab">🟡 Pending</div>
+          <div class="filter-tab">✅ Sold</div>
+        </div>
+        <select class="form-control" style="width:auto; padding:6px 12px; font-size:0.8rem">
+          <option>Sort: Newest</option>
+          <option>Sort: Price ↑</option>
+          <option>Sort: Harvest Date</option>
+        </select>
+      </div>
+
+      <!-- Listing Cards -->
+      <div style="display:flex; flex-direction:column; gap:12px">
+
+        <div class="listing-card">
+          <div class="listing-emoji">🍅</div>
+          <div class="listing-info">
+            <h4>Tomato (Hybrid)</h4>
+            <div style="font-size:0.78rem; color:var(--text-muted)">120 kg · Atimonan, Quezon</div>
+            <div class="listing-meta">
+              <span class="tag tag-green">🟢 Active</span>
+              <span class="tag tag-orange">🕐 Harvest: Jun 28</span>
+              <span class="tag tag-blue">5 inquiries</span>
+            </div>
+            <div class="listing-ai-hint">
+              🤖 AI Tip: Current market is ₱175/kg — you're priced ₱8 below. Consider updating.
+            </div>
+          </div>
+          <div class="listing-actions">
+            <div class="listing-price">₱167/kg</div>
+            <a href="#" class="btn btn-outline btn-sm">Edit</a>
+            <button class="btn btn-ghost btn-sm" style="color:var(--red)">Remove</button>
+          </div>
+        </div>
+
+        <div class="listing-card">
+          <div class="listing-emoji">🥦</div>
+          <div class="listing-info">
+            <h4>Broccoli (Organic)</h4>
+            <div style="font-size:0.78rem; color:var(--text-muted)">85 kg · General Nakar, Quezon</div>
+            <div class="listing-meta">
+              <span class="tag tag-green">🟢 Active</span>
+              <span class="tag tag-orange">🕐 Harvest: Jul 2</span>
+              <span class="tag tag-blue">2 inquiries</span>
+            </div>
+          </div>
+          <div class="listing-actions">
+            <div class="listing-price">₱140/kg</div>
+            <a href="#" class="btn btn-outline btn-sm">Edit</a>
+            <button class="btn btn-ghost btn-sm" style="color:var(--red)">Remove</button>
+          </div>
+        </div>
+
+        <div class="listing-card">
+          <div class="listing-emoji">🌽</div>
+          <div class="listing-info">
+            <h4>Sweet Corn</h4>
+            <div style="font-size:0.78rem; color:var(--text-muted)">400 pcs · Atimonan, Quezon</div>
+            <div class="listing-meta">
+              <span class="tag tag-yellow">🟡 Pending Approval</span>
+              <span class="tag tag-orange">🕐 Harvest: Jun 26</span>
+            </div>
+          </div>
+          <div class="listing-actions">
+            <div class="listing-price">₱38/pc</div>
+            <a href="#" class="btn btn-outline btn-sm">Edit</a>
+          </div>
+        </div>
+
+        <div class="listing-card" style="opacity:0.7">
+          <div class="listing-emoji">🥬</div>
+          <div class="listing-info">
+            <h4>Lettuce (Butterhead)</h4>
+            <div style="font-size:0.78rem; color:var(--text-muted)">30 kg · Atimonan, Quezon</div>
+            <div class="listing-meta">
+              <span class="tag tag-gray">✅ Sold Out</span>
+              <span class="tag tag-gray">Jun 20</span>
+            </div>
+          </div>
+          <div class="listing-actions">
+            <div class="listing-price" style="color:var(--text-muted)">₱60/kg</div>
+            <button class="btn btn-ghost btn-sm">Relist</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>document.getElementById('sidebarMount').innerHTML = farmerNav('listings');</script>
+</body>
+</html>

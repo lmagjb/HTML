@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – Create Listing</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ai-price-suggest {
+  background: linear-gradient(135deg, var(--green-pale), var(--green-light));
+  border: 1px solid var(--green-accent);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.ai-price-suggest .ai-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.ai-price-suggest h4 { font-weight: 700; font-size: 0.85rem; color: var(--green-dark); margin-bottom: 4px; }
+.ai-price-suggest p { font-size: 0.8rem; color: var(--text-muted); }
+.ai-price-suggest .apply-btn { margin-top: 8px; }
+
+.price-input-wrap { position: relative; }
+.price-input-wrap .currency { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--green-dark); }
+.price-input-wrap input { padding-left: 28px; }
+
+.photo-upload-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.photo-slot {
+  aspect-ratio: 1;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 1.4rem; cursor: pointer; color: var(--text-light);
+  background: var(--green-pale); transition: border-color 0.15s;
+}
+.photo-slot:hover { border-color: var(--green-accent); }
+.photo-slot.filled { border-style: solid; border-color: var(--green-accent); }
+.photo-slot .photo-label { font-size: 0.65rem; margin-top: 4px; }
+
+.form-section {
+  background: var(--white); border-radius: var(--radius-md);
+  border: 1px solid var(--border-light); padding: 20px; margin-bottom: 16px;
+}
+.form-section-title {
+  font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+  color: var(--green-dark); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+}
+
+.preview-card {
+  background: var(--green-dark); border-radius: var(--radius-md);
+  color: var(--white); padding: 16px; margin-bottom: 20px;
+}
+.preview-card h4 { font-family: var(--font-display); font-size: 0.85rem; opacity: 0.7; margin-bottom: 8px; }
+.preview-inner { background: rgba(255,255,255,0.1); border-radius: var(--radius-sm); padding: 12px; }
+</style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+  <div id="sidebarMount"></div>
+  <div class="page-content">
+    <div class="top-header">
+      <div class="header-left">
+        <a href="my-harvest.html" class="btn btn-ghost btn-sm">← Back</a>
+        <div class="header-title">Create New Listing</div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-ghost btn-sm">Save Draft</button>
+        <button class="btn btn-primary">Publish Listing</button>
+      </div>
+    </div>
+
+    <div class="main-content" style="max-width:700px">
+      <!-- AI Suggestion Banner -->
+      <div class="ai-price-suggest">
+        <div class="ai-icon">🤖</div>
+        <div style="flex:1">
+          <h4>AI Pricing Recommendation</h4>
+          <p>Based on current market data in Quezon Province, <strong>Tomato</strong> is selling at <strong>₱175/kg</strong> — up 7.4% from last week. Consider listing between <strong>₱168–₱180/kg</strong> for competitive pricing.</p>
+          <button class="btn btn-accent btn-sm apply-btn">Apply Suggested Price (₱175)</button>
+        </div>
+      </div>
+
+      <!-- Crop Info -->
+      <div class="form-section">
+        <div class="form-section-title">🌿 Crop Information</div>
+        <div class="form-group">
+          <label class="form-label">Crop Type <span>*</span></label>
+          <select class="form-control">
+            <option>🍅 Tomato</option>
+            <option>🥦 Broccoli</option>
+            <option>🥬 Kangkong</option>
+            <option>🌽 Corn</option>
+            <option>🥕 Carrot</option>
+            <option>🧅 Onion</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Variety / Type</label>
+            <input type="text" class="form-control" placeholder="e.g. Hybrid F1, Cherry, Organic">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Farming Method</label>
+            <select class="form-control">
+              <option>Conventional</option>
+              <option>Organic</option>
+              <option>Integrated</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" rows="3" placeholder="Describe your crop: freshness, quality grade, how it was grown..."></textarea>
+        </div>
+      </div>
+
+      <!-- Quantity & Price -->
+      <div class="form-section">
+        <div class="form-section-title">💰 Quantity & Pricing</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Available Quantity <span>*</span></label>
+            <div style="display:flex; gap:8px">
+              <input type="number" class="form-control" placeholder="120" value="120" style="flex:1">
+              <select class="form-control" style="width:80px">
+                <option>kg</option>
+                <option>pcs</option>
+                <option>sacks</option>
+                <option>crates</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Minimum Order</label>
+            <input type="number" class="form-control" placeholder="10 kg">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Price per Unit <span>*</span></label>
+            <div class="price-input-wrap">
+              <span class="currency">₱</span>
+              <input type="number" class="form-control" id="priceInput" placeholder="175" value="167">
+            </div>
+            <p class="form-hint">Market today: ₱175/kg · You: <span style="color:var(--red)">₱8 below market</span></p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Negotiable?</label>
+            <select class="form-control">
+              <option>Yes — open to offers</option>
+              <option>No — fixed price</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dates & Location -->
+      <div class="form-section">
+        <div class="form-section-title">📅 Harvest & Delivery</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Harvest Date <span>*</span></label>
+            <input type="date" class="form-control" value="2025-06-28">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Available Until</label>
+            <input type="date" class="form-control" value="2025-07-05">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pickup Location</label>
+          <input type="text" class="form-control" placeholder="e.g. Brgy. Sto. Tomas, Atimonan, Quezon" value="Brgy. Sto. Tomas, Atimonan, Quezon">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label">Delivery Options</label>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px">
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer">
+              <input type="checkbox" checked> Buyer Pickup
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer">
+              <input type="checkbox"> I can deliver (within 20km)
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;cursor:pointer">
+              <input type="checkbox"> Third-party logistics
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photos -->
+      <div class="form-section">
+        <div class="form-section-title">📸 Crop Photos</div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px">Add up to 4 photos. Clear, well-lit photos attract more buyers.</p>
+        <div class="photo-upload-grid">
+          <div class="photo-slot filled">🍅<span class="photo-label">Main Photo</span></div>
+          <div class="photo-slot">+<span class="photo-label">Add Photo</span></div>
+          <div class="photo-slot">+<span class="photo-label">Add Photo</span></div>
+          <div class="photo-slot">+<span class="photo-label">Add Photo</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px">
+        <button class="btn btn-outline" style="flex:1">Save as Draft</button>
+        <button class="btn btn-primary" style="flex:2">Publish Listing 🚀</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script>
+document.getElementById('sidebarMount').innerHTML = farmerNav('create');
+document.querySelector('.apply-btn').onclick = function() {
+  document.getElementById('priceInput').value = 175;
+};
+</script>
+</body>
+</html>

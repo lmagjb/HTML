@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – Farmer Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ai-banner {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.ai-icon { font-size: 2rem; flex-shrink: 0; }
+.ai-text h4 { font-family: var(--font-display); font-weight: 700; margin-bottom: 4px; font-size: 0.95rem; }
+.ai-text p { font-size: 0.8rem; opacity: 0.85; line-height: 1.4; }
+.ai-badge {
+  background: var(--green-accent);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.harvest-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.harvest-mini {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  padding: 16px;
+  position: relative;
+}
+.harvest-mini .hm-emoji { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+.harvest-mini .hm-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.harvest-mini .hm-price { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--green-dark); }
+.harvest-mini .hm-change { font-size: 0.72rem; font-weight: 600; }
+.harvest-mini .hm-stock { font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; }
+.countdown-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--orange-light); color: #C2410C;
+  font-size: 0.68rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 99px;
+}
+
+.activity-list { }
+.activity-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.activity-info { flex: 1; }
+.activity-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 2px; }
+.activity-sub { font-size: 0.77rem; color: var(--text-muted); }
+.activity-action { }
+</style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+  <div id="sidebarMount"></div>
+
+  <div class="page-content">
+    <div class="top-header">
+      <div class="header-left">
+        <div>
+          <div class="header-title">Dashboard</div>
+          <div class="header-sub">Wednesday, 25 June 2025 · Quezon, Calabarzon</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="icon-btn">🔍</div>
+        <div class="icon-btn">🔔<span class="badge">3</span></div>
+        <div class="icon-btn">👤</div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <!-- AI Banner -->
+      <div class="ai-banner">
+        <div class="ai-icon">🤖</div>
+        <div class="ai-text">
+          <h4>AI Market Insight for Today</h4>
+          <p>Tomato prices are expected to rise <strong>₱5–8/kg</strong> in the next 3 days. Consider holding harvest if storage allows.</p>
+          <span class="ai-badge">✨ Powered by AGRITrend AI</span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Active Listings</div>
+          <div class="stat-value">12</div>
+          <div class="stat-change up">↑ 2 new this week</div>
+          <div class="stat-icon">🌿</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending Offers</div>
+          <div class="stat-value">5</div>
+          <div class="stat-change up">↑ 3 new today</div>
+          <div class="stat-icon">📩</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">This Month Sales</div>
+          <div class="stat-value">₱42k</div>
+          <div class="stat-change up">↑ 18% vs last month</div>
+          <div class="stat-icon">💰</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Rating</div>
+          <div class="stat-value">4.8</div>
+          <div class="stat-change up">⭐ 24 reviews</div>
+          <div class="stat-icon">⭐</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <!-- My Harvest Summary -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🌾 My Harvest Status</div>
+            <a href="my-harvest.html" class="section-link">See all</a>
+          </div>
+          <div class="card-body" style="padding:14px">
+            <div class="harvest-row" style="margin-bottom:0">
+              <div class="harvest-mini">
+                <span class="hm-emoji">🍅</span>
+                <div class="hm-name">Tomato</div>
+                <div class="hm-price">₱175/kg</div>
+                <div class="hm-change up">↑ +₱12 today</div>
+                <div class="hm-stock">120 kg available</div>
+                <div class="countdown-badge">🕐 3d harvest</div>
+              </div>
+              <div class="harvest-mini">
+                <span class="hm-emoji">🥦</span>
+                <div class="hm-name">Broccoli</div>
+                <div class="hm-price">₱140/kg</div>
+                <div class="hm-change down">↓ -₱5 today</div>
+                <div class="hm-stock">85 kg available</div>
+              </div>
+              <div class="harvest-mini">
+                <span class="hm-emoji">🌽</span>
+                <div class="hm-name">Corn</div>
+                <div class="hm-price">₱38/pc</div>
+                <div class="hm-change up">↑ Stable</div>
+                <div class="hm-stock">400 pcs ready</div>
+                <div class="countdown-badge">🕐 1d harvest</div>
+              </div>
+              <div class="harvest-mini">
+                <span class="hm-emoji">🥬</span>
+                <div class="hm-name">Lettuce</div>
+                <div class="hm-price">₱60/kg</div>
+                <div class="hm-change up">↑ +₱8 today</div>
+                <div class="hm-stock">50 kg available</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Trends Overview -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 Price Trend (7 days)</div>
+            <a href="price-explorer.html" class="section-link">Details</a>
+          </div>
+          <div class="card-body">
+            <div class="chart-placeholder" style="height:160px">
+              <div class="chart-bar" style="height:42%"></div>
+              <div class="chart-bar" style="height:58%"></div>
+              <div class="chart-bar" style="height:50%"></div>
+              <div class="chart-bar" style="height:75%"></div>
+              <div class="chart-bar" style="height:68%"></div>
+              <div class="chart-bar highlight" style="height:88%"></div>
+              <div class="chart-bar" style="height:80%"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.72rem; color:var(--text-muted)">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="divider" style="margin:14px 0 10px"></div>
+            <div style="display:flex; flex-direction:column; gap:8px">
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem">
+                <span>🍅 Tomato</span><span style="font-weight:700; color:var(--green-dark)">₱175/kg</span><span class="text-accent fw-600">↑ +12.3%</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem">
+                <span>🥦 Broccoli</span><span style="font-weight:700; color:var(--green-dark)">₱140/kg</span><span style="color:var(--red); font-weight:600">↓ -3.4%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card mt-16">
+        <div class="card-header">
+          <div class="card-title">🔔 Recent Activity</div>
+          <a href="#" class="section-link">See all</a>
+        </div>
+        <div class="card-body" style="padding:0 20px">
+          <div class="activity-item">
+            <div class="activity-dot green">📩</div>
+            <div class="activity-info">
+              <div class="activity-title">New offer from Maria Andrada</div>
+              <div class="activity-sub">50 kg Tomato · ₱165/kg · 10 mins ago</div>
+            </div>
+            <a href="buyer-requests.html" class="btn btn-accent btn-sm">View</a>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot blue">💬</div>
+            <div class="activity-info">
+              <div class="activity-title">New message from Carlo Market</div>
+              <div class="activity-sub">Re: Broccoli order · 45 mins ago</div>
+            </div>
+            <a href="chat.html" class="btn btn-outline btn-sm">Reply</a>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot orange">🤖</div>
+            <div class="activity-info">
+              <div class="activity-title">AI Alert: Corn prices spiking in Lucena</div>
+              <div class="activity-sub">+15% above normal · 2 hrs ago</div>
+            </div>
+            <a href="price-explorer.html" class="btn btn-ghost btn-sm">See</a>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot green">✅</div>
+            <div class="activity-info">
+              <div class="activity-title">Sale completed — Lettuce × 30 kg</div>
+              <div class="activity-sub">San Jose Market · ₱1,800 received · Yesterday</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script>document.getElementById('sidebarMount').innerHTML = farmerNav('dashboard');</script>
+</body>
+</html>

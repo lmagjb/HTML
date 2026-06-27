@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – Register</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { background: var(--green-pale); display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.reg-wrap { max-width: 420px; width: 100%; padding: 32px 24px; }
+
+.reg-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.reg-logo { text-align: center; margin-bottom: 24px; }
+.reg-logo .logo-mark {
+  width: 56px; height: 56px;
+  background: var(--green-dark);
+  border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin-bottom: 10px;
+}
+.reg-logo h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--green-dark); }
+.reg-logo p { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+.phone-field { position: relative; }
+.phone-prefix {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  font-weight: 600; color: var(--green-dark); font-size: 0.85rem;
+  border-right: 1.5px solid var(--border); padding-right: 10px; line-height: 1;
+}
+.phone-field input { padding-left: 60px; }
+
+.otp-section { display: none; }
+.otp-section.show { display: block; }
+
+.otp-inputs {
+  display: flex; gap: 10px; justify-content: center; margin: 20px 0;
+}
+.otp-box {
+  width: 48px; height: 52px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.otp-box:focus { border-color: var(--green-accent); box-shadow: 0 0 0 3px rgba(76,175,80,0.15); }
+
+.otp-note { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+.otp-resend { text-align: center; font-size: 0.8rem; color: var(--green-dark); font-weight: 600; cursor: pointer; }
+
+.divider-or {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px 0; font-size: 0.8rem; color: var(--text-muted);
+}
+.divider-or::before, .divider-or::after { content: ''; flex: 1; height: 1px; background: var(--border-light); }
+
+.social-btn {
+  width: 100%; padding: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 0.85rem; font-weight: 500;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.15s;
+}
+.social-btn:hover { background: var(--green-pale); }
+
+.step-indicator { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+.step-dot {
+  width: 24px; height: 6px; border-radius: 99px;
+  background: var(--border-light);
+  transition: background 0.2s;
+}
+.step-dot.done { background: var(--green-accent); }
+.step-dot.active { background: var(--green-dark); }
+</style>
+</head>
+<body>
+<div class="reg-wrap">
+  <div class="reg-card">
+    <div class="step-indicator">
+      <div class="step-dot done"></div>
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+    </div>
+
+    <div class="reg-logo">
+      <div class="logo-mark">🌾</div>
+      <h2>Create Account</h2>
+      <p>Register with your mobile number</p>
+    </div>
+
+    <!-- Phone Input Section -->
+    <div id="phoneSection">
+      <div class="form-group">
+        <label class="form-label">Mobile Number <span>*</span></label>
+        <div class="phone-field">
+          <span class="phone-prefix">🇵🇭 +63</span>
+          <input type="tel" class="form-control" placeholder="9XX XXX XXXX" maxlength="10">
+        </div>
+        <p class="form-hint">We'll send a one-time verification code via SMS.</p>
+      </div>
+
+      <button class="btn btn-primary btn-full btn-lg" onclick="showOTP()" style="margin-top:8px">
+        Send Verification Code
+      </button>
+
+      <div class="divider-or">or continue with</div>
+
+      <button class="social-btn">
+        <span>🌐</span> Continue with Facebook
+      </button>
+    </div>
+
+    <!-- OTP Section -->
+    <div class="otp-section" id="otpSection">
+      <div class="otp-note">Enter the 6-digit code sent to <strong>+63 9XX XXX XXXX</strong></div>
+      <div class="otp-inputs">
+        <input type="text" class="otp-box" maxlength="1">
+        <input type="text" class="otp-box" maxlength="1">
+        <input type="text" class="otp-box" maxlength="1">
+        <input type="text" class="otp-box" maxlength="1">
+        <input type="text" class="otp-box" maxlength="1">
+        <input type="text" class="otp-box" maxlength="1">
+      </div>
+      <a href="profile-setup.html" class="btn btn-primary btn-full btn-lg" style="margin-bottom:16px">Verify & Continue</a>
+      <div class="otp-resend">Resend code in <span style="color:var(--text-muted)">00:45</span></div>
+      <div style="margin-top:12px; text-align:center">
+        <button onclick="showPhone()" class="btn btn-ghost btn-sm">← Change number</button>
+      </div>
+    </div>
+
+    <p style="margin-top:20px; text-align:center; font-size:0.76rem; color:var(--text-muted)">
+      By registering you agree to AGRITrend's <a href="#" style="color:var(--green-dark)">Terms of Service</a> and <a href="#" style="color:var(--green-dark)">Privacy Policy</a>.
+    </p>
+
+    <div class="divider"></div>
+    <p style="text-align:center; font-size:0.82rem; color:var(--text-muted)">
+      Have an account? <a href="#" style="color:var(--green-dark); font-weight:600">Sign in</a>
+    </p>
+  </div>
+</div>
+
+<script>
+function showOTP() {
+  document.getElementById('phoneSection').style.display = 'none';
+  document.getElementById('otpSection').classList.add('show');
+  document.querySelector('.step-dot.active + .step-dot').classList.add('active');
+}
+function showPhone() {
+  document.getElementById('phoneSection').style.display = 'block';
+  document.getElementById('otpSection').classList.remove('show');
+}
+
+// OTP auto-advance
+document.querySelectorAll('.otp-box').forEach((box, i, boxes) => {
+  box.addEventListener('input', () => { if (box.value && boxes[i+1]) boxes[i+1].focus(); });
+  box.addEventListener('keydown', e => { if (e.key === 'Backspace' && !box.value && boxes[i-1]) boxes[i-1].focus(); });
+});
+</script>
+</body>
+</html>

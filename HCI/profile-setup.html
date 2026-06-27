@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGRITrend – Profile Setup</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { background: var(--green-pale); min-height: 100vh; }
+.setup-header {
+  background: var(--green-dark); color: var(--white); padding: 20px 24px 32px;
+  position: relative; overflow: hidden;
+}
+.setup-header .wave {
+  position: absolute; bottom: -1px; left: 0; right: 0;
+}
+.setup-header h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
+.setup-header p { font-size: 0.83rem; opacity: 0.8; }
+
+.step-bar { display: flex; gap: 6px; margin-top: 16px; }
+.step-bar span {
+  flex: 1; height: 4px; border-radius: 99px;
+  background: rgba(255,255,255,0.3);
+}
+.step-bar span.done { background: var(--green-accent); }
+.step-bar span.active { background: var(--white); }
+
+.setup-body { padding: 24px; max-width: 520px; margin: 0 auto; }
+
+.avatar-upload {
+  display: flex; flex-direction: column; align-items: center;
+  margin-bottom: 24px;
+}
+.avatar-circle {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--green-light);
+  border: 3px solid var(--green-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; cursor: pointer; position: relative;
+  margin-bottom: 8px;
+}
+.avatar-circle .upload-btn {
+  position: absolute; bottom: 0; right: 0;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--green-dark); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; border: 2px solid white;
+}
+.avatar-upload p { font-size: 0.78rem; color: var(--text-muted); }
+
+.crops-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.crop-chip {
+  padding: 6px 14px; border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-size: 0.8rem; cursor: pointer;
+  transition: all 0.15s; display: flex; align-items: center; gap: 6px;
+}
+.crop-chip:hover { border-color: var(--green-accent); }
+.crop-chip.selected { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+
+.setup-card {
+  background: var(--white); border-radius: var(--radius-md);
+  border: 1px solid var(--border-light); padding: 20px; margin-bottom: 16px;
+}
+.setup-card-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 14px; color: var(--green-dark); display: flex; align-items: center; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="setup-header">
+  <h2>Set Up Your Profile</h2>
+  <p>Help buyers find and trust you</p>
+  <div class="step-bar">
+    <span class="done"></span>
+    <span class="done"></span>
+    <span class="active"></span>
+  </div>
+  <svg class="wave" height="24" viewBox="0 0 1440 24" fill="none">
+    <path d="M0 12 C480 24, 960 0, 1440 12 L1440 24 L0 24 Z" fill="#F0FAF2"/>
+  </svg>
+</div>
+
+<div class="setup-body">
+  <div class="avatar-upload">
+    <div class="avatar-circle">
+      🧑‍🌾
+      <div class="upload-btn">+</div>
+    </div>
+    <p>Tap to upload a profile photo</p>
+  </div>
+
+  <div class="setup-card">
+    <div class="setup-card-title">📋 Basic Information</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name <span>*</span></label>
+        <input type="text" class="form-control" placeholder="Juan">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name <span>*</span></label>
+        <input type="text" class="form-control" placeholder="Dela Cruz">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Province / City <span>*</span></label>
+      <select class="form-control">
+        <option value="">Select your location...</option>
+        <option>Quezon, Calabarzon</option>
+        <option>Batangas, Calabarzon</option>
+        <option>Nueva Ecija, Central Luzon</option>
+        <option>Pampanga, Central Luzon</option>
+        <option>Cebu, Central Visayas</option>
+        <option>Davao del Sur, Davao Region</option>
+        <option>Iloilo, Western Visayas</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Barangay / Municipality</label>
+      <input type="text" class="form-control" placeholder="e.g. Atimonan">
+    </div>
+  </div>
+
+  <div class="setup-card">
+    <div class="setup-card-title">🌿 Crops You Grow</div>
+    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px">Select all that apply</p>
+    <div class="crops-grid" id="cropsGrid">
+      <div class="crop-chip selected" onclick="toggleCrop(this)">🍅 Tomato</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🥬 Kangkong</div>
+      <div class="crop-chip selected" onclick="toggleCrop(this)">🥦 Broccoli</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🥕 Carrot</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🌽 Corn</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🥔 Potato</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🥒 Cucumber</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🧅 Onion</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🫑 Bell Pepper</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🥬 Lettuce</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🌶️ Sili</div>
+      <div class="crop-chip" onclick="toggleCrop(this)">🍆 Talong</div>
+    </div>
+  </div>
+
+  <div class="setup-card">
+    <div class="setup-card-title">📄 Farm Details</div>
+    <div class="form-group">
+      <label class="form-label">Farm Size (hectares)</label>
+      <input type="number" class="form-control" placeholder="e.g. 2.5">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Farming Method</label>
+      <select class="form-control">
+        <option>Conventional</option>
+        <option>Organic</option>
+        <option>Integrated</option>
+        <option>Hydroponics</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin-bottom:0">
+      <label class="form-label">Brief Description</label>
+      <textarea class="form-control" rows="3" placeholder="Tell buyers about your farm..."></textarea>
+    </div>
+  </div>
+
+  <a href="farmer-dashboard.html" class="btn btn-primary btn-full btn-lg" style="margin-bottom:24px">
+    Complete Setup →
+  </a>
+</div>
+<script>
+function toggleCrop(el) { el.classList.toggle('selected'); }
+</script>
+</body>
+</html>
